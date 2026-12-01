@@ -42,7 +42,8 @@ img {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
@@ -140,6 +141,21 @@ input {
 }
 
 input:focus {
+  outline: 0.125rem solid rgba(47, 93, 80, 0.25);
+  border-color: var(--primary);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 0.8rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+textarea:focus {
   outline: 0.125rem solid rgba(47, 93, 80, 0.25);
   border-color: var(--primary);
 }
