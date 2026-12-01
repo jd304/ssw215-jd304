@@ -22,6 +22,8 @@ class Book(db.Model):
     author = db.Column(db.String(120), nullable=False)
     page_count = db.Column(db.Integer, nullable=False, default=0)
     rating = db.Column(db.Integer)
+    genre = db.Column(db.String(80), nullable=False, default="")
+    summary = db.Column(db.Text, nullable=False, default="")
 
     def to_dict(self):
         return {
@@ -30,6 +32,8 @@ class Book(db.Model):
             "author": self.author,
             "page_count": self.page_count,
             "rating": self.rating,
+            "genre": self.genre,
+            "summary": self.summary,
         }
 
 
@@ -76,6 +80,18 @@ with app.app_context():
         with db.engine.begin() as connection:
             connection.execute(
                 text("ALTER TABLE books ADD COLUMN page_count INTEGER NOT NULL DEFAULT 0")
+            )
+    book_columns = {column["name"] for column in inspect(db.engine).get_columns("books")}
+    if "genre" not in book_columns:
+        with db.engine.begin() as connection:
+            connection.execute(
+                text("ALTER TABLE books ADD COLUMN genre VARCHAR(80) NOT NULL DEFAULT ''")
+            )
+    book_columns = {column["name"] for column in inspect(db.engine).get_columns("books")}
+    if "summary" not in book_columns:
+        with db.engine.begin() as connection:
+            connection.execute(
+                text("ALTER TABLE books ADD COLUMN summary TEXT NOT NULL DEFAULT ''")
             )
     init_seed_data()
 
@@ -135,6 +151,61 @@ def add_book():
     except SQLAlchemyError:
         db.session.rollback()
         return jsonify(error="Unable to save the book."), 400
+
+    return jsonify(book.to_dict()), 201
+
+
+@app.route("/api/books/summary", methods=["POST"])
+def generate_book_summary():
+    from ai_service import (
+        AIRefusalError,
+        AIServiceUnavailableError,
+        generate_summary,
+    )
+
+    data = request.get_json(silent=True)
+    content = data.get("content") if isinstance(data, dict) else None
+    if not isinstance(content, str) or not content.strip():
+        return jsonify(error="A non-empty content value is required."), 400
+
+    content = content.strip()
+    try:
+        details = generate_summary(content)
+    except AIRefusalError:
+        return jsonify(error="The AI provider refused the request."), 422
+    except AIServiceUnavailableError:
+        return jsonify(error="The AI provider is unavailable."), 503
+
+    genre = details.genre.strip()
+    summary = details.summary.strip()
+    if not genre or not summary:
+        return jsonify(error="The AI response was incomplete."), 422
+
+    title = content.replace("\n", " ").strip()[:120]
+    if not title:
+        title = "Generated Book"
+
+    base_title = title
+    suffix = 2
+    while db.session.query(Book.id).filter_by(title=title).first() is not None:
+        suffix_text = f" {suffix}"
+        title = (base_title[: 120 - len(suffix_text)] + suffix_text)
+        suffix += 1
+
+    book = Book(
+        title=title,
+        author="AI Generated",
+        page_count=0,
+        rating=0,
+        genre=genre,
+        summary=summary,
+    )
+    db.session.add(book)
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify(error="Unable to save the generated book."), 400
 
     return jsonify(book.to_dict()), 201
 

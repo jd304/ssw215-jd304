@@ -39,6 +39,12 @@
         </div>
 
         <button type="button" class="button primary add-book-link">Add book</button>
+
+        <div class="field-group">
+          <label for="bookSummary">Book summary content</label>
+          <textarea id="bookSummary" name="bookSummary" rows="5"></textarea>
+        </div>
+        <button type="button" class="button primary generate-summary-link">Generate Summary</button>
       </section>
 
       <section class="books-section" id="Books">
@@ -54,6 +60,12 @@
               <p class="book-meta">Author: {{ book.author }}</p>
               <p class="book-meta">Page count: {{ book.page_count }}</p>
               <span class="book-rating">{{ book.rating }} stars</span>
+              {% if book.genre %}
+              <p class="book-meta">Genre: {{ book.genre }}</p>
+              {% endif %}
+              {% if book.summary %}
+              <p class="book-summary">Summary: {{ book.summary }}</p>
+              {% endif %}
             </article>
             {% endfor %}
           </div>
