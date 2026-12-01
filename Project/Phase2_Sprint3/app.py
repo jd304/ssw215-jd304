@@ -136,6 +136,8 @@ def add_book():
         db.session.rollback()
         return jsonify(error="Unable to save the book."), 400
 
+    return jsonify(book.to_dict()), 201
+
     @app.errorhandler(404)
     def not_found(error):
         return jsonify(error = "not found"), 404
@@ -143,8 +145,6 @@ def add_book():
     @app.errorhandler(500)
     def internal(error):
         return jsonify(error = "internal error to the server"), 500
-
-    return jsonify(book.to_dict()), 201
 
 
 if __name__ == "__main__":
