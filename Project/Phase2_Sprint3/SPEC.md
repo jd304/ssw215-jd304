@@ -103,16 +103,16 @@ sentences
 - If the model refuses the request, the route MUST return 422. If the provider cannot be
 reached, the route MUST return 503.
 ## 4. Acceptance Checklist
-- [ ] Starting the server creates instance/bookTracking.db, and the page shows the books
+- [ X] Starting the server creates instance/bookTracking.db, and the page shows the books
 that were in books_seed.json.
-- [ ] Restarting the server does not duplicate any book.
-- [ ] Opening http://127.0.0.1:5000/api/books in the browser shows the books as
+- [ X] Restarting the server does not duplicate any book.
+- [ X] Opening http://127.0.0.1:5000/api/books in the browser shows the books as
 JSON.
-- [] instance/ and *.db are ignored by Git and do not appear in git status.
-- [ ] .env is ignored by Git and never appears in git status.
-- [ ] Pasting a few sentences and pressing generate adds a book card with a genre and summary for that book
-- [ ] /api/books shows the new book card with both fields filled in.
-- [ ] Deleting instance/bookTracking.db and restarting rebuilds the table with the new
+- [X ] instance/ and *.db are ignored by Git and do not appear in git status.
+- [ X] .env is ignored by Git and never appears in git status.
+- [ X] Pasting a few sentences and pressing generate adds a book card with a genre and summary for that book
+- [ X] /api/books shows the new book card with both fields filled in.
+- [ X] Deleting instance/bookTracking.db and restarting rebuilds the table with the new
 columns.
 ## 5. Audit Protocol
 - Inspect the generated code line by line with `git diff --staged` before committing.
