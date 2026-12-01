@@ -112,7 +112,7 @@ JSON.
 - [ ] .env is ignored by Git and never appears in git status.
 - [ ] Pasting a few sentences and pressing generate adds a book card with a genre and summary for that book
 - [ ] /api/books shows the new book card with both fields filled in.
-- [ ] Deleting instance/portfolio.db and restarting rebuilds the table with the new
+- [ ] Deleting instance/bookTracking.db and restarting rebuilds the table with the new
 columns.
 ## 5. Audit Protocol
 - Inspect the generated code line by line with `git diff --staged` before committing.
