@@ -185,13 +185,6 @@ def generate_book_summary():
     if not title:
         title = "Generated Book"
 
-    base_title = title
-    suffix = 2
-    while db.session.query(Book.id).filter_by(title=title).first() is not None:
-        suffix_text = f" {suffix}"
-        title = (base_title[: 120 - len(suffix_text)] + suffix_text)
-        suffix += 1
-
     book = Book(
         title=title,
         author="AI Generated",
