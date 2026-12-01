@@ -181,7 +181,7 @@ def generate_book_summary():
     if not genre or not summary:
         return jsonify(error="The AI response was incomplete."), 422
 
-    title = get_unique_generated_title(content)
+    title = content.strip()
 
     book = Book(
         title=title,
