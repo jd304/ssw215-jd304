@@ -98,7 +98,7 @@ and a button labelled "Generate Summary".
 - POST /api/books/summary MUST accept a JSON body containing a "content" key.
 - The extraction MUST produce two fields: genre, a short string of one or two words; and a summary, one or two
 sentences
-- The new book summary MUST be stored in the same books table as Phase2_Sprint2
+- The new book summary and genre MUST be stored in the same books table as Phase2_Sprint2
 - A successful generation MUST return the new book summary as JSON with status code 201.
 - If the model refuses the request, the route MUST return 422. If the provider cannot be
 reached, the route MUST return 503.
@@ -110,7 +110,7 @@ that were in books_seed.json.
 JSON.
 - [] instance/ and *.db are ignored by Git and do not appear in git status.
 - [ ] .env is ignored by Git and never appears in git status.
-- [ ] Pasting a few sentences and pressing generate adds a book card with a genre and summary
+- [ ] Pasting a few sentences and pressing generate adds a book card with a genre and summary for that book
 - [ ] /api/books shows the new book card with both fields filled in.
 - [ ] Deleting instance/portfolio.db and restarting rebuilds the table with the new
 columns.
