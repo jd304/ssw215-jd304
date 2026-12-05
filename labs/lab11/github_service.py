@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).with_name(".env"))
 
 GITHUB_API_URL = "https://api.github.com"
-README_MAX_LENGTH = 4000
+README_MAX_LENGTH = 400000
 
 
 class GitHubRepositoryNotFoundError(Exception):
