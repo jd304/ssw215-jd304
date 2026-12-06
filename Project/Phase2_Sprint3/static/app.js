@@ -7,6 +7,7 @@ const booksList = document.querySelector('.books-list');
 const bookCount = document.getElementById('book-count');
 const summaryInput = document.getElementById('bookSummary');
 const generateSummaryButton = document.querySelector('.generate-summary-link');
+const aiStatus = document.getElementById('ai-status');
 
 let totalBooks = booksList ? booksList.querySelectorAll('.book-card').length : 0;
 
@@ -59,6 +60,10 @@ async function generateSummary() {
   }
   summaryInput.setCustomValidity('');
   generateSummaryButton.disabled = true;
+  if (aiStatus) {
+    aiStatus.textContent = 'AI is generating response';
+    aiStatus.classList.add('is-visible');
+  }
 
   try {
     const response = await fetch('/api/books/summary', {
@@ -77,6 +82,10 @@ async function generateSummary() {
     return;
   } finally {
     generateSummaryButton.disabled = false;
+    if (aiStatus) {
+      aiStatus.textContent = '';
+      aiStatus.classList.remove('is-visible');
+    }
   }
 
   totalBooks += 1;

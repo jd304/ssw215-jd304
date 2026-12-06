@@ -113,6 +113,7 @@ def get_books():
 
 
 @app.route("/books", methods=["POST"])
+@app.route("/api/books", methods=["POST"])
 def add_book():
     submitted_book = request.get_json(silent=True)
     if not isinstance(submitted_book, dict):

@@ -164,6 +164,17 @@ textarea:focus {
   margin-top: 1.25rem;
 }
 
+.ai-status {
+  display: none;
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.ai-status.is-visible {
+  display: block;
+}
+
 .books-section {
   margin-top: 2rem;
 }

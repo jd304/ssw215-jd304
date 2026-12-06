@@ -54,6 +54,8 @@ def generate_summary(content: str) -> BookDetails:
     except APIStatusError as error:
         if error.status_code >= 500:
             raise AIServiceUnavailableError from error
+        if error.status_code in (400, 422):
+            raise AIRefusalError from error
         raise
 
     message = completion.choices[0].message
