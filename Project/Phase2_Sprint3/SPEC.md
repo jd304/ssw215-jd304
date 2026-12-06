@@ -102,6 +102,7 @@ sentences
 - A successful generation MUST return the new book summary as JSON with status code 201.
 - If the model refuses the request, the route MUST return 422. If the provider cannot be
 reached, the route MUST return 503.
+-When waiting for a network response display a message "AI is generating response"
 ## 4. Acceptance Checklist
 - [ X] Starting the server creates instance/bookTracking.db, and the page shows the books
 that were in books_seed.json.
