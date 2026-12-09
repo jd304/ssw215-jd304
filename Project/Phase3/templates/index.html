@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Tracking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="header-content">
+        <h1>Welcome to Book Tracking</h1>
+        <p class="subtitle">Insert your reading statistics and track your goals</p>
+        <a class="button secondary" href="#books">See my books</a>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="book-form-section" id="addBooks" aria-label="Add a new book">
+        <div class="field-group">
+          <label for="new-book">Enter book title</label>
+          <input id="new-book" name="new-book" type="text" required />
+        </div>
+
+        <div class="field-group">
+          <label for="book-author">Enter author name</label>
+          <input id="book-author" name="book-author" type="text" required />
+        </div>
+
+        <div class="field-group">
+          <label for="book-rating">Enter star rating for the book</label>
+          <input id="book-rating" name="book-rating" type="text" inputmode="numeric" required />
+        </div>
+
+        <div class="field-group">
+          <label for="book-page-count">Enter page count for the book</label>
+          <input id="book-page-count" name="book-page-count" type="text" inputmode="numeric" required />
+        </div>
+
+        <button type="button" class="button primary add-book-link">Add book</button>
+
+        <div class="field-group">
+          <label for="bookSummary">Book summary content</label>
+          <textarea id="bookSummary" name="bookSummary" rows="5"></textarea>
+        </div>
+        <button type="button" class="button primary generate-summary-link">Generate Summary</button>
+        <p class="ai-status" id="ai-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="books-section" id="Books">
+        <div class="books-wrapper" id="books" aria-live="polite">
+          <div class="books-header">
+            <h2>Books</h2>
+            <p>Books tracked: <span class="book-count" id="book-count">{{ books|length }}</span></p>
+          </div>
+          <div class="books-list" aria-label="Book list">
+            {% for book in books %}
+            <article class="book-card" data-book-id="{{ book.id }}">
+              <h3>{{ book.title }}</h3>
+              <p class="book-meta">Author: {{ book.author }}</p>
+              <p class="book-meta">Page count: {{ book.page_count }}</p>
+              <span class="book-rating">{{ book.rating }} stars</span>
+              {% if book.genre %}
+              <p class="book-meta">Genre: {{ book.genre }}</p>
+              {% endif %}
+              {% if book.summary %}
+              <p class="book-summary">Summary: {{ book.summary }}</p>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
